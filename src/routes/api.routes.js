@@ -12,6 +12,16 @@ import { authenticateJwt } from '../middleware/auth.js'
 
 const router = express.Router()
 
+console.log({
+  welcome: typeof WelcomeController.welcome,
+  user: typeof UserController.store,
+  upload: typeof upload.single,
+  uploadStore: typeof UploadController.store,
+  register: typeof AuthController.register,
+  login: typeof AuthController.login,
+  authenticateJwt: typeof authenticateJwt,
+})
+
 router.get('/welcome', WelcomeController.welcome)
 router.post('/users', UserController.store)
 router.post('/upload', upload.single('file'), UploadController.store)
